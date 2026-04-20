@@ -50,7 +50,10 @@ INSTALLED_APPS = [
 # rest_framework permissions
 REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": [
-        "rest_framework.permissions.AllowAny",
+        #"rest_framework.permissions.AllowAny -any user can access the api
+        #IsAdminUser - only admin users can access the api
+        #IsAuthenticatedOrReadOnly - authenticated users can access the api, unauthenticated users can only read the api
+        "rest_framework.permissions.IsAuthenticated", #only authenticated users can access the api
     ],
 }
 
