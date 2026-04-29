@@ -37,23 +37,36 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.sites',
     
     # third party apps
     'rest_framework',
     'corsheaders',
+    'rest_framework.authtoken',
+    'allauth',
+    'allauth.account',
+    'allauth.socialaccount',
+    'dj_rest_auth',
+    'dj_rest_auth.registration',
     
     # local apps
     'accounts.apps.AccountsConfig',
     'posts.apps.PostsConfig',
 ]
 
-# rest_framework permissions
+# rest_framework Authorization and Authentication settings
 REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": [
         #"rest_framework.permissions.AllowAny -any user can access the api
         #IsAdminUser - only admin users can access the api
         #IsAuthenticatedOrReadOnly - authenticated users can access the api, unauthenticated users can only read the api
         "rest_framework.permissions.IsAuthenticated", #only authenticated users can access the api
+        
+    ],
+    
+    "DEFAULT_AUTHENTICATION_CLASSES" :[
+        "rest_framework.authentication.SessionAuthentication",
+        "rest_framework.authentication.TokenAuthentication",
     ],
 }
 
@@ -64,6 +77,7 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'allauth.account.middleware.AccountMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
@@ -85,13 +99,18 @@ TEMPLATES = [
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
+                'django.template.context_processors.debug',
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'django.template.context_processors.request',
             ],
         },
     },
 ]
+
+# Email backend for development (new user registration confirmation)
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 WSGI_APPLICATION = 'django_project.wsgi.application'
 
@@ -144,3 +163,5 @@ USE_TZ = True
 STATIC_URL = 'static/'
 
 AUTH_USER_MODEL = 'accounts.CustomUser'
+
+SITE_ID = 1
